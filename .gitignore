@@ -9,3 +9,4 @@ site/
 site-backup-*/
 .test-output/
 .env
+/.site-stage.*/

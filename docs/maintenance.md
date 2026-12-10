@@ -79,7 +79,7 @@ mv site "site-backup-$(date +%Y%m%d-%H%M%S)"
 bash install.sh
 ```
 
-Keep backups **outside `site/`**, and do not point `WEB_ROOT` at the repository root. Backup names are unique; do not overwrite an existing backup. For an upgrade, deliberately select a reviewed 40-character upstream commit in `vdoninja-version.txt` before reinstalling. A missing/changed configuration marker makes setup fail instead of silently connecting to public signaling.
+Keep backups **outside `site/`**, and do not point `WEB_ROOT` at the repository root. Backup names are unique; do not overwrite an existing backup. For an upgrade, deliberately select a reviewed 40-character upstream commit in `vdoninja-version.txt` before reinstalling. Setup prepares the checkout outside `site/` and only moves it into place after applying the offline settings. If a fetch or rewrite fails, fix the error and rerun the installer. A forcibly killed process can leave a `.site-stage.*` directory; remove it only after confirming no installer is still using it. An existing `site/` is never an automatic repair target.
 
 Repeat the two-browser offline test before accepting the new version. If necessary, stop the server, preserve the failed new site under another name, and restore the prior directory to `site/`. Certificates live separately and do not need replacing for a website update. Updating this repository's Node dependencies also requires `npm ci --omit=dev` and a server restart; keep existing local changes backed up.
 
